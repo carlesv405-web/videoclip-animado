@@ -1,0 +1,5 @@
+out/*
+!out/Videoclip_SAMARROS_3D_Neon.mp4
+!out/Videoclip_SAMARROS_v5.mp4
+*.npy
+__pycache__/
