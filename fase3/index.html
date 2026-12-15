@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAMARROS · Fase 3</title>
+<meta name="claude:search" content="Storyboard de un videoclip con estética de videojuego urbano de los 2000, sincronizado con la canción segundo a segundo. Una barra de la canción con sus partes y, debajo, una tarjeta por sección con miniatura vertical, letra con tiempos, planos de cámara y estado del HUD.">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14110f;--ink:#f1ebe2;--mut:#a89f93;--acc:#e8b22e;--red:#e0262a;--card:#1e1915;--line:#332b25}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:1240px;margin:auto;padding:20px 20px 8px}
+header h1{font-size:46px;color:var(--acc);text-shadow:3px 3px 0 #000}
+header p{margin:6px 0 0;color:var(--mut);max-width:70ch}
+.bar{max-width:1240px;margin:14px auto 0;padding:0 20px;position:sticky;top:0;z-index:2;background:var(--bg);padding-block:10px}
+.track{display:flex;height:44px;border:2px solid #000;border-radius:4px;overflow:hidden}
+.track a{display:flex;align-items:center;justify-content:center;color:#111;font:13px Anton,sans-serif;text-decoration:none;overflow:hidden;white-space:nowrap;border-right:1px solid rgba(0,0,0,.4)}
+.ticks{display:flex;justify-content:space-between;color:var(--mut);font-size:13px;margin-top:4px}
+</style>
+<header><h1>Storyboard · SAMARROS</h1><p>Fase 3. Cada sección está sincronizada con tu audio (2:15, unos 93 BPM, compás de 2,56 s). Los cortes caen en los golpes del beat o en el inicio de cada frase. Las miniaturas son de la Fase 2; las marcadas como <b>nuevo</b> se construyen en la Fase 4.</p></header>
+<div class="bar"><div class="track" id="track"></div><div class="ticks"><span>0:00</span><span>0:30</span><span>1:00</span><span>1:30</span><span>2:00</span><span>2:15</span></div></div>
+
+<style>
+main{max-width:1240px;margin:auto;padding:10px 20px 50px;display:grid;gap:18px}
+.sec{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:18px;background:var(--card);border:2px solid #000;border-left:10px solid var(--c);border-radius:6px;padding:16px;scroll-margin-top:90px}
+.thumbs{display:flex;flex-direction:column;gap:8px}
+.thumbs img{width:100%;aspect-ratio:9/16;object-fit:cover;border:2px solid #000;border-radius:4px;display:block}
+.sec h2{font-size:32px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px;font-size:14px}
+.chip{background:#000;color:var(--acc);padding:2px 8px;border-radius:3px;font-family:Anton,sans-serif;letter-spacing:.3px}
+.chip.r{color:#ff5a5a}
+.sec p.sum{margin:0 0 10px}
+ol{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+ol li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+ol li time{font-family:Anton,sans-serif;color:var(--acc);font-size:18px}
+ol li q{color:#fff;font-style:italic;quotes:"«" "»"}
+ol li .new{background:var(--red);color:#fff;font-size:12px;padding:0 6px;border-radius:3px;margin-left:6px;font-weight:700}
+.hud{margin-top:10px;font-size:14px;color:var(--mut)}
+.hud b{color:var(--ink)}
+@media(max-width:640px){.sec{grid-template-columns:minmax(0,1fr)}.thumbs{flex-direction:row;overflow-x:auto}.thumbs img{width:120px;flex:none}.track a{font-size:0}}
+</style>
+<main id="list"></main>
+
+<style>
+footer{max-width:1240px;margin:auto;padding:0 20px 60px}
+footer h2{font-size:30px;margin-bottom:8px;color:var(--acc)}
+footer ul{margin:0;padding-left:20px}
+footer li{margin:4px 0}
+</style>
+<footer>
+<h2>Para la Fase 4</h2>
+<ul>
+<li>Escenas nuevas por construir: primer plano de las zapatillas manchadas, gag del chocolate y el vaso de cacao, barbería dentro del castillo, zapatillas retro flotando, libreta con la letra escribiéndose, grito final con zoom y distorsión, y rótulo SAMARROS final.</li>
+<li>Todo irá en un único HTML vertical 1080×1920 a 30 FPS, con botones de reproducir, pausar, reiniciar, cargar canción, grabar el videoclip (con el audio) y barra de progreso.</li>
+<li>La cara del personaje sigue pendiente de tus 3 fotos.</li>
+</ul>
+</footer>
+
+<script>
+{
+const S=[
+{id:'intro',n:'Intro',a:0,b:3.3,c:'#7a7a7a',img:['intro'],sum:'Presentación del universo: pantalla de carga y travelling rápido por La Canxa de noche, con los vehículos aparcados y los 3 coches.',
+ shots:[[0,'Pantalla de carga «SAMARROS» con barra de progreso'],[1.5,'Travelling por La Canxa: motos, quads, berlina E60, coupé E92 y SUV dorado en fila']],hud:'Oculto'},
+{id:'coro1',n:'Estribillo 1',a:3.3,b:13.0,c:'#ff4fe0',red:1,img:['japon','nitro','pekin','burger'],sum:'Escenarios asiáticos. Los ojos se vuelven rojos en cuanto empieza.',
+ shots:[[3.3,'«Prendiendo un blunt»: primer plano encendiendo; el humo llena la pantalla y sirve de transición'],[4.6,'«Japón-pon»: carrera callejera en Tokio, cámara detrás del coche tuneado'],[6.3,'«No me tiran»: adelanta a los rivales'],[7.6,'«Switch en On»: interruptor; la ciudad se enciende justo en el golpe de 0:07.7'],[9.6,'«4real / soda y lean»: primer plano del double cup y salta el nitro'],[10.9,'«Pekín»: corte a la reunión con la mafia en el salón rojo'],[12.1,'«Ustedes en Burger Kin»: gag con yonkis comiendo en el BURGER KIN bajo la lluvia']],hud:'Aparece en 0:03.3 · <b>0 estrellas</b> · dinero 4.200 $'},
+{id:'v1',n:'Estrofa 1',a:13.0,b:25.6,c:'#4a7aff',img:['calle','coche'],sum:'Calles de barrio y garajes de noche. Entran la berlina E60 y el coupé E92.',
+ shots:[[13.0,'«Debajo el agua…»: la E60 pasa por un charco enorme; la cámara baja al agua y se ven burbujas (metáfora)'],[16.5,'«Los tiros pa chota»: travelling lateral del coche'],[17.7,'«Desde el Toyota»: ventanilla bajada, los colegas disparan y SAMARROS fuma delante'],[19.6,'«Bajas ticket / no le da la mota»: escaparate del GROW SHOP con un yonki sin dinero'],[21.0,'El coupé E92 cruza en dirección contraria'],[22.7,'«Manchadas las Nocta»: primer plano de las zapatillas manchadas',1]],hud:'Minimapa visible · estrellas <b>1 → 2</b> en los tiros · arma: pistola'},
+{id:'v2',n:'Estrofa 2',a:25.6,b:39.6,c:'#e8a040',img:['pent_humo','pent_tel','pent_tiro'],sum:'Penthouse: lujo, humo morado y momentos de humor.',
+ shots:[[25.6,'«Estaba camuflao»: sentado en el sofá, fumando con el vaso'],[29.9,'«Les tumbo la moovie»: habla por teléfono y cuelga'],[33.6,'«Fumando chocolate / ColaCao»: gag de la tableta de chocolate y el vaso de cacao',1],[35.0,'Saca la pistola y dispara al techo al ritmo'],[36.7,'«Se quedan hechizaos»: espiral hipnótica y ojos en espiral de los colegas',1]],hud:'Dinero sube de <b>5.000 a 250.000 $</b> · estrellas 0'},
+{id:'puente',n:'Viernes 13',a:39.6,b:51.7,c:'#3a6a9a',img:['bosque'],sum:'Cambio de luz: azul, bosque con niebla y castillo. Terror.',
+ shots:[[39.6,'«Andamos los duros en lo oscuro»: plano general del castillo con la luna'],[43.3,'«Peor que viernes 13»: rótulo y relámpago con el bombo'],[44.3,'«La del conjuro»: círculo rojo brillando en el suelo'],[45.9,'«De qué tú roncas»: los yonkis huyen fumando y llorando, perseguidos por los dos asesinos'],[48.6,'«Saco la plastik»: el HUD cambia a pistola']],hud:'Vida al <b>75 %</b> · estrellas <b>3</b> en 0:48.6'},
+{id:'coro2',n:'Estribillo 2',a:51.7,b:61.4,c:'#ff7a24',red:1,img:['intro','canxa_b','canxa_tiro'],sum:'Regresan los ojos rojos. La Canxa con los graffitis SAMARROS y WHO IS THIS?.',
+ shots:[[51.7,'«Prendiendo un blunt»: plano general con motos y quads aparcados'],[53.0,'«Japón-pon»: flash de un segundo de la carrera con nitro'],[54.7,'Barrido de cámara de WHO IS THIS? a SAMARROS'],[56.0,'«Switch en On»: se encienden los focos de La Canxa'],[58.0,'«4real / soda y lean»: plano medio cantando con su gente'],[59.3,'«Pekín»: flash del tiroteo con la mafia'],[60.5,'«Burger Kin»: la gente dispara a los yonkis, que salen corriendo']],hud:'Estrellas 3 · minimapa con icono de misión'},
+{id:'corte',n:'Corte del beat',a:61.4,b:63.0,c:'#bfbfbf',img:['mapa'],sum:'El beat se para: menú de pausa con el mapa.',
+ shots:[[61.4,'Mapa a pantalla completa: ruta amarilla, iconos (tacón, misión, piso franco, armería…) y «Ve a LA CANXA»']],hud:'Pantalla de mapa'},
+{id:'v3',n:'Estrofa 3',a:63.0,b:73.7,c:'#2b8a3e',img:['armeria','calle'],sum:'Calles de barrio, garajes y tiendas de noche.',
+ shots:[[63.0,'«La calle está caliente»: el SUV dorado sale del garaje medio abierto'],[65.5,'«Todas las retro»: zapatillas retro flotando delante de los escaparates',1],[68.6,'«Aka’s nueves / forty five’s»: plano de la ARMERÍA; el HUD pasa a fusil y aparece el chaleco'],[70.8,'«Pa cuando te pillemos»: los colegas salen armados de la tienda'],[72.1,'«Gastes suela de las Nike»: los yonkis corren por la acera']],hud:'Estrellas <b>4</b> · chaleco al 100 % · dinero baja con las compras'},
+{id:'v4',n:'Estrofa 4',a:73.7,b:83.6,c:'#8a5a3a',img:['coche'],sum:'Barbería dentro del castillo y garajes nocturnos con el SUV dorado.',
+ shots:[[73.7,'«Ando con el barber adentro del castillo»: barbería en el castillo, con antorchas y poste de barbero',1],[76.2,'«Pasando las cortas»: primer plano del corte de pelo'],[78.7,'«Yo si te pillo»: viñeta roja que late; el SUV dorado pasa por los garajes'],[82.0,'«Yo apreto el gatillo»: ¡BANG! y flash blanco']],hud:'Estrellas <b>5</b> en 0:81.3 · vida al 55 %'},
+{id:'coro3',n:'Estribillo final',a:83.6,b:93.4,c:'#e0262a',red:1,img:['nitro','tiroteo','huida'],sum:'Montaje de los mejores momentos con los 3 coches y los ojos rojos.',
+ shots:[[83.6,'«Prendiendo un blunt»: primer plano con los ojos rojos encendiéndose'],[84.9,'«Japón-pon»: nitro a tope en Tokio'],[87.9,'«Switch en On»: tiroteo con fusiles contra la mafia'],[89.9,'«4real»: la berlina E60 y el coupé E92 cruzan la pantalla'],[91.2,'«Pekín»: huida en el SUV dorado'],[92.4,'«Burger Kin»: gag rápido']],hud:'<b>6 estrellas</b> parpadeando · vida se recupera'},
+{id:'outro',n:'Outro',a:93.4,b:123.5,c:'#6a2a8a',img:['canxa_b','bosque'],sum:'La Canxa, la libreta, la policía y los dos asesinos de terror.',
+ shots:[[93.4,'«No son de na eh»: La Canxa con luces de sirena'],[95.3,'«Who is this!!!»: zoom agresivo al graffiti WHO IS THIS?'],[96.9,'«Mixtape / mi libreta»: libreta con las líneas escribiéndose solas',1],[114.5,'«Se tumbaron los polis»: las sirenas se apagan y las estrellas caen una a una'],[118.8,'«Jasón y Freddy»: SAMARROS en el centro del bosque, con los dos asesinos de diseño propio a los lados']],hud:'Estrellas <b>6 → 0</b> · vida baja hasta el 12 %'},
+{id:'grito',n:'Grito final',a:123.5,b:125.0,c:'#ff2a2a',img:[],sum:'Zoom agresivo hacia la cara de SAMARROS con los ojos rojos, distorsión de color, temblor y corte a negro.',
+ shots:[[123.5,'Zoom a la cara, aberración cromática y temblor',1],[124.6,'Corte a negro']],hud:'Oculto'},
+{id:'cierre',n:'Cierre',a:125.0,b:135.4,c:'#e8b22e',img:['hud'],sum:'Aparece SAMARROS en letras de graffiti a pantalla completa, MISIÓN SUPERADA y +1.000.000 $, y fundido a negro.',
+ shots:[[125.0,'Rótulo SAMARROS',1],[126.0,'MISIÓN SUPERADA y +$1.000.000'],[132.6,'Fundido a negro']],hud:'Solo dinero'}];
+const D=135.4,f=x=>`${Math.floor(x/60)}:${(x%60).toFixed(1).padStart(4,'0')}`;
+document.getElementById('track').innerHTML=S.map(s=>`<a href="#${s.id}" style="flex:${s.b-s.a};background:${s.c}" title="${s.n}">${s.b-s.a>6?s.n:''}</a>`).join('');
+document.getElementById('list').innerHTML=S.map(s=>`<section class="sec" id="${s.id}" style="--c:${s.c}">
+<div class="thumbs">${s.img.map(i=>`<img src="img/${i}.jpg" alt="${s.n}" loading="lazy">`).join('')}</div>
+<div><h2>${s.n}</h2><div class="meta"><span class="chip">${f(s.a)} – ${f(s.b)}</span>${s.red?'<span class="chip r">OJOS ROJOS</span>':''}</div>
+<p class="sum">${s.sum}</p>
+<ol>${s.shots.map(([t,d,n])=>`<li><time>${f(t)}</time><span>${d.replace(/«([^»]+)»/g,'<q>$1</q>')}${n?'<span class="new">nuevo</span>':''}</span></li>`).join('')}</ol>
+<p class="hud">HUD: ${s.hud}</p></div></section>`).join('');
+}
+</script>
+</body>
+</html>

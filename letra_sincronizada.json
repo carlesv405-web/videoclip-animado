@@ -1,0 +1,488 @@
+[
+ {
+  "seccion": "Intro",
+  "texto": "(beat)",
+  "inicio": 0,
+  "fin": 3.3
+ },
+ {
+  "seccion": "Coro 1",
+  "texto": "Prendiendo un blunt,",
+  "inicio": 3.3,
+  "fin": 4.6
+ },
+ {
+  "seccion": "Coro 1",
+  "texto": "Yo me siento en Japón-pon",
+  "inicio": 4.62,
+  "fin": 6.25
+ },
+ {
+  "seccion": "Coro 1",
+  "texto": "Estos maricas no me tiran",
+  "inicio": 6.27,
+  "fin": 7.59
+ },
+ {
+  "seccion": "Coro 1",
+  "texto": "Yo les prendo el switch en On",
+  "inicio": 7.63,
+  "fin": 8.97
+ },
+ {
+  "seccion": "Coro 1",
+  "texto": "4real",
+  "inicio": 9.59,
+  "fin": 9.97
+ },
+ {
+  "seccion": "Coro 1",
+  "texto": "Soda y lean,",
+  "inicio": 9.99,
+  "fin": 10.74
+ },
+ {
+  "seccion": "Coro 1",
+  "texto": "yo me siento en Pekín",
+  "inicio": 10.94,
+  "fin": 12.1
+ },
+ {
+  "seccion": "Coro 1",
+  "texto": "Ustedes en burger kin",
+  "inicio": 12.12,
+  "fin": 12.98
+ },
+ {
+  "seccion": "Verso 1",
+  "texto": "Debajo el agua te atamos los pies",
+  "inicio": 13.0,
+  "fin": 15.47
+ },
+ {
+  "seccion": "Verso 1",
+  "texto": "Y ya no flotan",
+  "inicio": 15.47,
+  "fin": 16.5
+ },
+ {
+  "seccion": "Verso 1",
+  "texto": "Los tiros pa chota",
+  "inicio": 16.5,
+  "fin": 17.73
+ },
+ {
+  "seccion": "Verso 1",
+  "texto": "Y te los dan desde el Toyota",
+  "inicio": 17.73,
+  "fin": 19.59
+ },
+ {
+  "seccion": "Verso 1",
+  "texto": "Tu solo bajas ticket homi",
+  "inicio": 19.59,
+  "fin": 21.44
+ },
+ {
+  "seccion": "Verso 1",
+  "texto": "No le da la mota",
+  "inicio": 21.44,
+  "fin": 22.68
+ },
+ {
+  "seccion": "Verso 1",
+  "texto": "Y llenas de sangre tengo",
+  "inicio": 22.68,
+  "fin": 24.32
+ },
+ {
+  "seccion": "Verso 1",
+  "texto": "manchadas las nocta",
+  "inicio": 24.32,
+  "fin": 25.56
+ },
+ {
+  "seccion": "Verso 2",
+  "texto": "Estaba camuflao",
+  "inicio": 25.56,
+  "fin": 26.79
+ },
+ {
+  "seccion": "Verso 2",
+  "texto": "Salen hablando mierda",
+  "inicio": 26.79,
+  "fin": 28.23
+ },
+ {
+  "seccion": "Verso 2",
+  "texto": "De qué mucho han trabajao",
+  "inicio": 28.23,
+  "fin": 29.88
+ },
+ {
+  "seccion": "Verso 2",
+  "texto": "Y yo les tumbo la moovie",
+  "inicio": 29.88,
+  "fin": 31.53
+ },
+ {
+  "seccion": "Verso 2",
+  "texto": "Arrebatado en el penthouse",
+  "inicio": 31.53,
+  "fin": 33.59
+ },
+ {
+  "seccion": "Verso 2",
+  "texto": "Fumando chocolate",
+  "inicio": 33.59,
+  "fin": 35.03
+ },
+ {
+  "seccion": "Verso 2",
+  "texto": "Tú te crees que es ColaCao",
+  "inicio": 35.03,
+  "fin": 36.67
+ },
+ {
+  "seccion": "Verso 2",
+  "texto": "Vieron lo que prendemos",
+  "inicio": 36.67,
+  "fin": 38.11
+ },
+ {
+  "seccion": "Verso 2",
+  "texto": "Y se quedan hechizaos",
+  "inicio": 38.11,
+  "fin": 39.55
+ },
+ {
+  "seccion": "Puente",
+  "texto": "Andamos los duros",
+  "inicio": 39.55,
+  "fin": 40.79
+ },
+ {
+  "seccion": "Puente",
+  "texto": "en lo oscuro",
+  "inicio": 40.79,
+  "fin": 41.82
+ },
+ {
+  "seccion": "Puente",
+  "texto": "Siempre fumando puro",
+  "inicio": 41.82,
+  "fin": 43.26
+ },
+ {
+  "seccion": "Puente",
+  "texto": "Peor que viernes 13",
+  "inicio": 43.26,
+  "fin": 44.29
+ },
+ {
+  "seccion": "Puente",
+  "texto": "Hacemos la del conjuro",
+  "inicio": 44.29,
+  "fin": 45.94
+ },
+ {
+  "seccion": "Puente",
+  "texto": "De qué tú roncas?",
+  "inicio": 45.94,
+  "fin": 46.97
+ },
+ {
+  "seccion": "Puente",
+  "texto": "Te diré lo que careces",
+  "inicio": 46.97,
+  "fin": 48.61
+ },
+ {
+  "seccion": "Puente",
+  "texto": "Yo saco la plastik",
+  "inicio": 48.61,
+  "fin": 49.85
+ },
+ {
+  "seccion": "Puente",
+  "texto": "Por si acaso se me crecen",
+  "inicio": 49.85,
+  "fin": 51.7
+ },
+ {
+  "seccion": "Coro 2",
+  "texto": "Prendiendo un blunt,",
+  "inicio": 51.7,
+  "fin": 53.0
+ },
+ {
+  "seccion": "Coro 2",
+  "texto": "Yo me siento en Japón-pon",
+  "inicio": 53.02,
+  "fin": 54.65
+ },
+ {
+  "seccion": "Coro 2",
+  "texto": "Estos maricas no me tiran",
+  "inicio": 54.67,
+  "fin": 55.99
+ },
+ {
+  "seccion": "Coro 2",
+  "texto": "Yo les prendo el switch en On",
+  "inicio": 56.03,
+  "fin": 57.37
+ },
+ {
+  "seccion": "Coro 2",
+  "texto": "4real",
+  "inicio": 57.99,
+  "fin": 58.37
+ },
+ {
+  "seccion": "Coro 2",
+  "texto": "Soda y lean,",
+  "inicio": 58.39,
+  "fin": 59.14
+ },
+ {
+  "seccion": "Coro 2",
+  "texto": "yo me siento en Pekín",
+  "inicio": 59.34,
+  "fin": 60.5
+ },
+ {
+  "seccion": "Coro 2",
+  "texto": "Ustedes en burger kin",
+  "inicio": 60.52,
+  "fin": 61.38
+ },
+ {
+  "seccion": "Corte del beat",
+  "texto": "(el beat se corta)",
+  "inicio": 61.4,
+  "fin": 63.0
+ },
+ {
+  "seccion": "Verso 3",
+  "texto": "Que se comenta que la calle",
+  "inicio": 62.0,
+  "fin": 63.75
+ },
+ {
+  "seccion": "Verso 3",
+  "texto": "Está caliente por mi afán",
+  "inicio": 63.75,
+  "fin": 65.5
+ },
+ {
+  "seccion": "Verso 3",
+  "texto": "Y quiero todas las retro",
+  "inicio": 65.5,
+  "fin": 67.06
+ },
+ {
+  "seccion": "Verso 3",
+  "texto": "Las de Balvin y Space Jam",
+  "inicio": 67.06,
+  "fin": 68.62
+ },
+ {
+  "seccion": "Verso 3",
+  "texto": "Aka’s nueves, un par de forty five’s",
+  "inicio": 68.62,
+  "fin": 70.76
+ },
+ {
+  "seccion": "Verso 3",
+  "texto": "Pa cuando te pillemos",
+  "inicio": 70.76,
+  "fin": 72.12
+ },
+ {
+  "seccion": "Verso 3",
+  "texto": "Gastes suela de las Nike",
+  "inicio": 72.12,
+  "fin": 73.68
+ },
+ {
+  "seccion": "Verso 4",
+  "texto": "Ando con el barber",
+  "inicio": 73.68,
+  "fin": 74.84
+ },
+ {
+  "seccion": "Verso 4",
+  "texto": "Adentro del castillo",
+  "inicio": 74.84,
+  "fin": 76.21
+ },
+ {
+  "seccion": "Verso 4",
+  "texto": "Pasando las cortas",
+  "inicio": 76.21,
+  "fin": 77.37
+ },
+ {
+  "seccion": "Verso 4",
+  "texto": "Adentro los cepillos",
+  "inicio": 77.37,
+  "fin": 78.74
+ },
+ {
+  "seccion": "Verso 4",
+  "texto": "Yo si te pillo",
+  "inicio": 78.74,
+  "fin": 79.71
+ },
+ {
+  "seccion": "Verso 4",
+  "texto": "A ti",
+  "inicio": 79.71,
+  "fin": 80.1
+ },
+ {
+  "seccion": "Verso 4",
+  "texto": "O a tu corillo",
+  "inicio": 80.1,
+  "fin": 81.26
+ },
+ {
+  "seccion": "Verso 4",
+  "texto": "Sin pastillas",
+  "inicio": 81.26,
+  "fin": 82.04
+ },
+ {
+  "seccion": "Verso 4",
+  "texto": "Yo apreto el gatillo",
+  "inicio": 82.04,
+  "fin": 83.6
+ },
+ {
+  "seccion": "Coro 3",
+  "texto": "Prendiendo un blunt,",
+  "inicio": 83.6,
+  "fin": 84.9
+ },
+ {
+  "seccion": "Coro 3",
+  "texto": "Yo me siento en Japón-pon",
+  "inicio": 84.92,
+  "fin": 86.55
+ },
+ {
+  "seccion": "Coro 3",
+  "texto": "Estos maricas no me tiran",
+  "inicio": 86.57,
+  "fin": 87.89
+ },
+ {
+  "seccion": "Coro 3",
+  "texto": "Yo les prendo el switch en On",
+  "inicio": 87.93,
+  "fin": 89.27
+ },
+ {
+  "seccion": "Coro 3",
+  "texto": "4real",
+  "inicio": 89.89,
+  "fin": 90.27
+ },
+ {
+  "seccion": "Coro 3",
+  "texto": "Soda y lean,",
+  "inicio": 90.29,
+  "fin": 91.04
+ },
+ {
+  "seccion": "Coro 3",
+  "texto": "yo me siento en Pekín",
+  "inicio": 91.24,
+  "fin": 92.4
+ },
+ {
+  "seccion": "Coro 3",
+  "texto": "Ustedes en burger kin",
+  "inicio": 92.42,
+  "fin": 93.28
+ },
+ {
+  "seccion": "Outro",
+  "texto": "(No son de na eh)",
+  "inicio": 93.4,
+  "fin": 95.0
+ },
+ {
+  "seccion": "Outro",
+  "texto": "Who is this!!!!!",
+  "inicio": 95.3,
+  "fin": 96.86
+ },
+ {
+  "seccion": "Outro",
+  "texto": "Y en esta andamos con el mixtape",
+  "inicio": 96.86,
+  "fin": 103.1
+ },
+ {
+  "seccion": "Outro",
+  "texto": "Lyricas prestas",
+  "inicio": 103.1,
+  "fin": 105.7
+ },
+ {
+  "seccion": "Outro",
+  "texto": "Están en mi libreta",
+  "inicio": 105.7,
+  "fin": 109.34
+ },
+ {
+  "seccion": "Outro",
+  "texto": "Líneas moras",
+  "inicio": 109.34,
+  "fin": 111.42
+ },
+ {
+  "seccion": "Outro",
+  "texto": "Como la molly (woh)",
+  "inicio": 111.42,
+  "fin": 114.54
+ },
+ {
+  "seccion": "Outro",
+  "texto": "Se tumbaron los polis (ah)",
+  "inicio": 114.54,
+  "fin": 118.7
+ },
+ {
+  "seccion": "Outro",
+  "texto": "Y ando con Jasón",
+  "inicio": 118.8,
+  "fin": 120.3
+ },
+ {
+  "seccion": "Outro",
+  "texto": "Y Freddy Krueger (ah)",
+  "inicio": 120.3,
+  "fin": 121.7
+ },
+ {
+  "seccion": "Outro",
+  "texto": "Te los damos mandando…",
+  "inicio": 122.28,
+  "fin": 123.41
+ },
+ {
+  "seccion": "Outro",
+  "texto": "AHHHHHH (grito)",
+  "inicio": 123.5,
+  "fin": 125.0
+ },
+ {
+  "seccion": "Cierre",
+  "texto": "(beat final, fundido a negro)",
+  "inicio": 125.0,
+  "fin": 135.4
+ }
+]

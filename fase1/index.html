@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SAMARROS · Fase 1</title>
+<meta name="claude:search" content="Ficha animada del protagonista de un videoclip con estética de videojuego urbano de los 2000. Muestra al personaje en un lienzo vertical, con controles para cambiar entre ojos normales y ojos rojos de estribillo, ponerle pasamontañas y enseñar el vaso doble. Parecido a una hoja de personaje de un juego de mundo abierto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14110f;--ink:#f1ebe2;--mut:#a89f93;--acc:#e8b22e;--red:#e0262a;--green:#3f9a3a;--card:#1f1a16}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:18px 20px 6px;max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
+header h1{font-size:44px;color:var(--acc);-webkit-text-stroke:1px #000;text-shadow:3px 3px 0 #000}
+header p{margin:0;color:var(--mut)}
+main{max-width:1240px;margin:auto;padding:8px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:24px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.stage{display:flex;justify-content:center;background:#0c0a09;border:3px solid #000;border-radius:6px;padding:10px}
+canvas{height:min(78vh,900px);max-width:100%;aspect-ratio:9/16;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.ctl button{font:700 16px Archivo,sans-serif;min-height:44px;padding:8px 14px;border-radius:4px;border:2px solid #000;background:#2c2622;color:var(--ink);cursor:pointer}
+.ctl button[aria-pressed=true]{background:var(--acc);color:#111}
+.ctl button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+aside h2{font-size:30px;margin:4px 0 10px}
+aside ul{margin:0 0 18px;padding:0;list-style:none}
+aside li{padding:7px 0;border-bottom:1px solid #332b25}
+aside li b{color:var(--acc)}
+.note{font-size:14px;color:var(--mut)}
+</style>
+<header><h1>SAMARROS</h1><p>Fase 1 · diseño del protagonista (borrador hasta recibir tus fotos)</p></header>
+<main>
+<div class="stage"><canvas id="cv" width="1080" height="1920" aria-label="Personaje SAMARROS animado"></canvas></div>
+<aside>
+<div class="ctl" role="group" aria-label="Modo de ojos">
+<button id="bV" aria-pressed="true">Estrofa</button>
+<button id="bC" aria-pressed="false">Estribillo (ojos rojos)</button>
+</div>
+<div class="ctl">
+<button id="bM" aria-pressed="false">Pasamontañas</button>
+<button id="bD" aria-pressed="true">Double cup</button>
+<button id="bP" aria-pressed="false">Pausar</button>
+</div>
+<h2>Ficha</h2>
+<ul>
+<li><b>Pelo:</b> negro, flequillo recto y marcado</li>
+<li><b>Ojos:</b> oscuros en estrofas; rojos brillantes, párpado caído y destellos en estribillos</li>
+<li><b>Camiseta:</b> negra ceñida, manga corta</li>
+<li><b>Vaqueros:</b> lavado claro con rotos en rodillas (sin logo)</li>
+<li><b>Zapatillas:</b> runner negra de suela gruesa, manchada de rojo (sin logo)</li>
+<li><b>Oro:</b> reloj en la muñeca izquierda y cadena fina con cruz</li>
+<li><b>Tatuaje:</b> manga completa del hombro a la muñeca en el brazo derecho: bufón oscuro, cartas y "HA HA"</li>
+<li><b>Accesorios:</b> double cup con líquido morado, pasamontañas negro y pistola negra en el inventario</li>
+</ul>
+<p class="note">La cara es provisional. Cuando lleguen tus 3 fotos, ajusto la forma de la cara, la nariz, la boca y las cejas para que se te parezca.</p>
+</aside>
+</main>
+<script>
+{
+const cv=document.getElementById('cv'),c=cv.getContext('2d');
+const S={chorus:false,mask:false,cup:true,paused:false};
+let tt=0,last=performance.now(),chorusT=-9;
+const SK='#e3b596',SKD='#c18c6a',SKL='#f0c8aa',HAIR='#3a2415',TEE='#161515',TEED='#0b0a0a',TEEL='#2b2826';
+const JN='#86a4c8',JND='#5f7ea6',JNL='#a9c2de',GOLD='#e5b53a',GOLDD='#9c7414';
+function P(pts,fill,stroke,lw){c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)c.lineTo(pts[i][0],pts[i][1]);c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.lineWidth=lw||6;c.strokeStyle=stroke;c.stroke()}}
+function E(x,y,rx,ry,fill,rot){c.beginPath();c.ellipse(x,y,rx,ry,rot||0,0,Math.PI*2);c.fillStyle=fill;c.fill()}
+function line(pts,col,w){c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)c.lineTo(pts[i][0],pts[i][1]);c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.stroke()}
+const OUT='#0a0807';
+
+function bg(){
+  const g=c.createLinearGradient(0,0,0,1920);g.addColorStop(0,'#3b1f3a');g.addColorStop(.55,'#c2563a');g.addColorStop(.62,'#f0a04b');g.addColorStop(.62,'#3a3230');g.addColorStop(1,'#1d1816');
+  c.fillStyle=g;c.fillRect(0,0,1080,1920);
+  c.fillStyle='#2a1729';for(let i=0;i<14;i++){const h=80+((i*97)%220);c.fillRect(i*80-10,1190-h,70,h)}
+  // palmeras
+  for(const [x,h] of [[110,520],[980,600]]){line([[x,1190],[x+20,1190-h*.5],[x+45,1190-h]],'#1b0f1b',18);
+    for(let a=0;a<360;a+=40){const r=a*Math.PI/180;c.beginPath();c.moveTo(x+45,1190-h);c.quadraticCurveTo(x+45+Math.cos(r)*90,1190-h+Math.sin(r)*30-30,x+45+Math.cos(r)*150,1190-h+Math.sin(r)*60+50);c.strokeStyle='#1b0f1b';c.lineWidth=12;c.stroke()}}
+  E(540,1815,300,40,'rgba(0,0,0,.45)');
+}
+
+function shoe(x,y,flip){
+  const f=flip?-1:1;
+  P([[x-95*f,y+20],[x+95*f,y+20],[x+100*f,y+62],[x-100*f,y+62]],'#f2f0ec',OUT,5);
+  P([[x-90*f,y+22],[x-80*f,y-40],[x-20*f,y-62],[x+40*f,y-58],[x+92*f,y-5],[x+92*f,y+22]],'#121212',OUT,5);
+  P([[x-60*f,y-10],[x-10*f,y-40],[x+50*f,y-30],[x+80*f,y+5],[x+10*f,y+10]],'#3a3a3a');
+  line([[x-95*f,y+42],[x+95*f,y+42]],'#cfcac2',4);
+  // manchas rojas
+  c.fillStyle='#8f0d12';for(const [dx,dy,r] of [[-40,-20,13],[20,8,9],[60,-12,7],[-70,30,8],[35,40,10],[-5,-45,6]]){c.beginPath();c.arc(x+dx*f,y+dy,r,0,7);c.fill()}
+}
+
+function legs(t){
+  // vaqueros (lavado claro, algo anchos)
+  P([[395,1120],[540,1120],[535,1300],[528,1720],[400,1725],[392,1300]],JN,OUT,6);
+  P([[545,1120],[688,1120],[690,1300],[682,1725],[552,1720],[547,1300]],JN,OUT,6);
+  P([[395,1120],[430,1120],[425,1720],[400,1725],[392,1300]],JND);
+  P([[545,1120],[575,1120],[572,1720],[552,1720],[547,1300]],JND);
+  P([[650,1150],[680,1150],[680,1700],[660,1700]],JNL);
+  // rotos en rodillas
+  for(const [x,y] of [[460,1390],[620,1395],[455,1450],[625,1460]]){
+    c.fillStyle='#efe7dc';c.fillRect(x-38,y-8,76,12);
+    c.strokeStyle='#d9cdbd';c.lineWidth=2;for(let k=-34;k<36;k+=8){c.beginPath();c.moveTo(x+k,y-10);c.lineTo(x+k+2,y+8);c.stroke()}
+    c.fillStyle=SKD;c.fillRect(x-30,y-4,60,5);
+  }
+  // pliegues en el bajo
+  for(const x of [462,618]){line([[x-60,1650],[x+55,1665]],JND,5);line([[x-60,1685],[x+58,1695]],JND,5)}
+  shoe(455,1755,false);shoe(630,1755,true);
+  // cinturón
+  P([[390,1105],[692,1105],[692,1135],[390,1135]],'#111',OUT,4);
+}
+
+function torso(br){
+  const sy=1+br*0.012;
+  c.save();c.translate(540,1120);c.scale(1,sy);c.translate(-540,-1120);
+  P([[330,705],[750,705],[730,900],[690,1120],[390,1120],[350,900]],TEE,OUT,7);
+  P([[330,705],[400,705],[395,1120],[390,1120],[350,900]],TEED);
+  P([[690,720],[750,705],[730,900],[700,1100]],TEEL);
+  line([[450,700],[540,760],[630,700]],'#000',8);
+  // pliegues de camiseta ceñida
+  line([[420,1000],[500,980]],TEED,5);line([[600,1030],[670,1010]],TEED,5);line([[430,880],[480,900]],TEED,4);
+  c.restore();
+}
+
+// manga de tatuaje (bufón oscuro + cartas + HA HA) recortada al brazo
+function tattooArm(t){
+  const arm=[[292,735],[362,735],[372,860],[360,1060],[346,1185],[282,1185],[272,1060],[268,860]];
+  P(arm,SK,OUT,7);
+  c.save();c.beginPath();c.moveTo(arm[0][0],arm[0][1]);for(const p of arm)c.lineTo(p[0],p[1]);c.closePath();c.clip();
+  c.fillStyle='rgba(20,18,20,.55)';c.fillRect(260,720,130,470);
+  // humo de fondo
+  c.strokeStyle='#141214';c.lineWidth=5;
+  for(let k=0;k<9;k++){c.beginPath();const y=740+k*50;c.moveTo(262,y);c.bezierCurveTo(300,y-30,330,y+30,380,y-10);c.stroke()}
+  // cara de bufón (diseño propio)
+  E(318,935,44,54,'#e9dccb');
+  P([[274,900],[296,850],[312,895],[322,840],[336,893],[356,852],[364,905]],'#111');
+  for(const [x,y] of [[296,850],[322,840],[356,852]]){E(x,y,7,7,'#111')}
+  P([[296,925],[306,912],[316,925],[306,938]],'#111');P([[322,925],[332,912],[342,925],[332,938]],'#111');
+  c.beginPath();c.moveTo(290,958);c.quadraticCurveTo(318,995,348,958);c.strokeStyle='#111';c.lineWidth=5;c.stroke();
+  line([[300,966],[302,976]],'#111',3);line([[318,972],[318,983]],'#111',3);line([[336,966],[334,976]],'#111',3);
+  // carta J
+  c.save();c.translate(312,1065);c.rotate(-.18);
+  c.fillStyle='#efe6d8';c.fillRect(-34,-46,68,92);c.strokeStyle='#111';c.lineWidth=4;c.strokeRect(-34,-46,68,92);
+  c.fillStyle='#111';c.font='bold 40px Archivo,sans-serif';c.textAlign='center';c.fillText('J',0,14);
+  c.font='bold 20px Archivo';c.fillText('♠',-20,-24);c.fillText('♠',20,38);c.restore();
+  // HA HA
+  c.save();c.translate(322,1140);c.rotate(-1.45);c.fillStyle='#111';c.font='bold 30px Archivo';c.textAlign='center';c.fillText('HA HA',0,10);c.restore();
+  // sombreado tinta
+  c.fillStyle='rgba(0,0,0,.25)';c.fillRect(262,720,22,470);
+  c.restore();
+  // manga de la camiseta encima
+  P([[330,705],[372,720],[382,860],[262,868],[272,750]],TEE,OUT,7);
+  P([[262,868],[382,860],[384,872],[262,880]],TEED);
+  // mano
+  E(314,1218,38,44,SK);c.lineWidth=5;c.strokeStyle=OUT;c.stroke();
+  line([[296,1232],[330,1232]],SKD,4);
+}
+
+function cupArm(t,slosh){
+  // brazo izquierdo del personaje (a la derecha de la imagen) levantando el vaso
+  P([[708,720],[752,708],[800,860],[770,870]],TEE,OUT,7);
+  P([[764,866],[806,856],[836,995],[790,1005]],SK,OUT,6); // brazo
+  if(S.cup){
+    P([[795,1000],[830,990],[760,880],[728,900]],SK,OUT,6); // antebrazo arriba
+    // reloj de oro
+    P([[748,890],[778,872],[790,894],[760,912]],GOLD,OUT,4);E(769,892,10,10,'#fff3c4');
+    // double cup
+    const cx=705,top=715,bot=890;
+    P([[cx-62,top],[cx+62,top],[cx+48,bot],[cx-48,bot]],'#f7f5f0',OUT,6);
+    P([[cx-66,top-22],[cx+66,top-22],[cx+62,top],[cx-62,top]],'#ffffff',OUT,5);
+    line([[cx-56,top+8],[cx+56,top+8]],'#d8d3ca',3);
+    // líquido morado con oleaje
+    c.save();c.beginPath();c.ellipse(cx,top-22,64,15,0,0,7);c.clip();
+    c.fillStyle='#5a1c78';c.fillRect(cx-70,top-40,140,40);
+    c.beginPath();c.moveTo(cx-70,top-22);for(let x=-70;x<=70;x+=6){c.lineTo(cx+x,top-24+Math.sin(x/14+t*5)*3*slosh+x*0.06*slosh)}c.lineTo(cx+70,top-40);c.lineTo(cx-70,top-40);c.fillStyle='#8a3bb4';c.fill();
+    c.restore();
+    c.beginPath();c.ellipse(cx,top-22,64,15,0,0,7);c.lineWidth=5;c.strokeStyle=OUT;c.stroke();
+    // mano sujetando
+    E(cx+40,835,36,42,SK);c.lineWidth=5;c.strokeStyle=OUT;c.stroke();
+    for(let k=0;k<3;k++)line([[cx+10,812+k*20],[cx+46,812+k*20]],SKD,4);
+  }else{
+    P([[790,1000],[836,992],[828,1170],[784,1172]],SK,OUT,6);
+    P([[784,1120],[818,1118],[818,1150],[782,1152]],GOLD,OUT,4);E(800,1135,10,10,'#fff3c4');
+    E(798,1215,36,44,SK);c.lineWidth=5;c.strokeStyle=OUT;c.stroke();
+  }
+}
+
+function eye(x,y,t,blink,chorus,flip){
+  const k=chorus?Math.min(1,(tt-chorusT)/0.5):0;
+  const h=21*(1-blink);
+  // blanco
+  c.save();c.beginPath();c.ellipse(x,y,33,Math.max(1,h),0,0,7);c.fillStyle='#f4efe8';c.fill();c.clip();
+  const ir=chorus?'#e0161e':'#5a4426';
+  E(x+2,y+2,17,17,ir);
+  if(chorus){const g=c.createRadialGradient(x+2,y+2,2,x+2,y+2,19);g.addColorStop(0,'#ffd0c0');g.addColorStop(.35,'#ff3030');g.addColorStop(1,'#7a0006');c.fillStyle=g;c.beginPath();c.arc(x+2,y+2,19,0,7);c.fill()}
+  E(x+2,y+2,8,8,chorus?'#3a0003':'#000');
+  E(x-6,y-6,5,5,'#fff');
+  // párpado caído en estribillo
+  if(chorus){c.fillStyle=SKD;c.fillRect(x-40,y-30,80,30*0.55*k+ (h<26?0:0))}
+  c.restore();
+  c.beginPath();c.ellipse(x,y,33,Math.max(1,h),0,Math.PI,0);c.lineWidth=6;c.strokeStyle='#111';c.stroke();
+  if(chorus){line([[x-38,y-30*0.55*k+2],[x+38,y-30*0.55*k+2]],'#111',5)}
+}
+
+function head(t,br){
+  const bob=Math.sin(t*Math.PI*2*93/60/2)*6, tilt=Math.sin(t*0.8)*0.025;
+  c.save();c.translate(540,600+bob);c.rotate(tilt);c.translate(-540,-600);
+  // cuello
+  P([[490,560],[590,560],[598,712],[482,712]],SK,OUT,6);P([[490,600],[590,600],[590,640],[490,630]],SKD);
+  // cadena con cruz
+  c.beginPath();c.moveTo(470,700);c.quadraticCurveTo(540,820,612,700);c.strokeStyle=GOLD;c.lineWidth=5;c.stroke();
+  P([[535,775],[545,775],[545,790],[560,790],[560,800],[545,800],[545,835],[535,835],[535,800],[520,800],[520,790],[535,790]],GOLD,GOLDD,2);
+  // orejas
+  E(416,472,30,46,SK);E(664,472,30,46,SK);E(418,472,14,24,SKD);E(662,472,14,24,SKD);
+  // cara
+  c.beginPath();c.moveTo(432,380);c.lineTo(648,380);c.lineTo(652,490);c.quadraticCurveTo(646,578,602,614);c.quadraticCurveTo(566,642,540,644);c.quadraticCurveTo(514,642,478,614);c.quadraticCurveTo(434,578,428,490);c.closePath();
+  c.fillStyle=SK;c.fill();c.lineWidth=7;c.strokeStyle=OUT;c.stroke();
+  P([[425,420],[455,420],[460,590],[440,575]],SKD);
+  // mandíbula sombra
+  P([[612,530],[646,500],[636,575],[600,612]],SKD);
+  const blink=((t%3.7)<0.12)?1-Math.abs((t%3.7)-0.06)/0.06:0;
+  if(S.mask){
+    // pasamontañas: todo negro menos la franja de los ojos
+    c.beginPath();c.moveTo(410,360);c.quadraticCurveTo(540,200,670,360);c.lineTo(668,520);c.quadraticCurveTo(650,620,590,640);c.lineTo(490,640);c.quadraticCurveTo(430,620,412,520);c.closePath();
+    c.fillStyle='#101010';c.fill();c.lineWidth=7;c.strokeStyle=OUT;c.stroke();
+    P([[440,442],[640,442],[640,508],[440,508]],SK);
+    eye(492,475,t,blink,S.chorus);eye(588,475,t,blink,S.chorus);
+    c.strokeStyle='#262626';c.lineWidth=3;for(let y=540;y<630;y+=14){line([[450,y],[630,y]],'#1c1c1c',3)}
+  }else{
+    // cejas
+    const dn=S.chorus?6:0;
+    P([[446,432],[524,421+dn],[527,443+dn],[450,452]],HAIR);P([[553,421+dn],[634,432],[630,452],[553,443+dn]],HAIR);
+    line([[604,425+dn/2],[598,447+dn/2]],SK,7); // raya en la ceja
+    eye(492,475,t,blink,S.chorus);eye(588,475,t,blink,S.chorus);
+    // nariz
+    line([[550,468],[548,528]],SKD,5);c.beginPath();c.moveTo(516,538);c.quadraticCurveTo(540,560,564,538);c.lineWidth=5;c.strokeStyle=SKD;c.stroke();E(528,544,7,4,'#7a4a3a');E(552,544,7,4,'#7a4a3a');
+    // boca
+    E(540,590,30,11,'#b97a6b');P([[507,580],[528,572],[540,576],[552,572],[573,580],[540,585]],'#a1645a');c.beginPath();c.moveTo(507,581);c.quadraticCurveTo(540,588,573,581);c.lineWidth=3;c.strokeStyle='#5a2e26';c.stroke();
+    // pelo con flequillo recto
+    // laterales rapados (degradado)
+    for(const [x0,x1] of [[418,446],[634,662]]){const g=c.createLinearGradient(0,380,0,452);g.addColorStop(0,'rgba(58,36,21,.85)');g.addColorStop(1,'rgba(58,36,21,0)');c.fillStyle=g;c.fillRect(x0,380,x1-x0,72)}
+    // pelo corto arriba
+    c.beginPath();c.moveTo(418,400);c.lineTo(420,380);c.quadraticCurveTo(432,326,540,322);c.quadraticCurveTo(650,326,660,380);c.lineTo(662,400);c.lineTo(645,398);
+    c.lineTo(435,398);c.closePath();c.fillStyle=HAIR;c.fill();c.lineWidth=6;c.strokeStyle=OUT;c.stroke();
+    // flequillo recto y corto, borde marcado
+    c.fillStyle=HAIR;c.beginPath();c.moveTo(438,392);for(let x=438;x<=642;x+=12){c.lineTo(x+6,402);c.lineTo(x+12,396)}c.lineTo(642,388);c.closePath();c.fill();
+    for(let x=455;x<640;x+=24)line([[x,336],[x+4,394]],'#271709',3);
+    for(let x=446;x<612;x+=26){const yy=334+Math.pow((x+20-540)/120,2)*46;P([[x,yy],[x+30,yy-7],[x+38,yy+14],[x+10,yy+20]],HAIR);line([[x+4,yy+2],[x+32,yy-3]],'#5a3a22',3)}
+  }
+  // brillo rojo alrededor de los ojos en estribillo
+  if(S.chorus){
+    const k=Math.min(1,(tt-chorusT)/0.5),pul=.75+.25*Math.sin(t*6);
+    for(const x of [492,588]){const g=c.createRadialGradient(x,475,4,x,475,90);g.addColorStop(0,`rgba(255,40,40,${.55*k*pul})`);g.addColorStop(1,'rgba(255,0,0,0)');c.fillStyle=g;c.fillRect(x-90,385,180,180)}
+    // destellos
+    for(let i=0;i<10;i++){const a=i*2.4+t*1.7,r=40+((i*37+t*60)%60),x=(i%2?588:492)+Math.cos(a)*r,y=475+Math.sin(a)*r*.7,s=3+((i*13+t*20)%6);
+      c.fillStyle=`rgba(255,${80+i*10},${60},${k*.9})`;P([[x,y-s*2],[x+s*.5,y-s*.5],[x+s*2,y],[x+s*.5,y+s*.5],[x,y+s*2],[x-s*.5,y+s*.5],[x-s*2,y],[x-s*.5,y-s*.5]],c.fillStyle)}
+  }
+  c.restore();
+}
+
+// casilla de inventario estilo HUD con la pistola
+function hudSlot(){
+  c.save();c.translate(870,170);
+  c.beginPath();c.arc(0,0,92,0,7);c.fillStyle='#000';c.fill();c.beginPath();c.arc(0,0,84,0,7);c.fillStyle='#ececec';c.fill();
+  P([[-58,-28],[52,-28],[56,-20],[56,-6],[-6,-6],[2,42],[-26,46],[-36,-6],[-58,-6]],'#1b1b1b');
+  line([[-18,-6],[-18,8],[6,8]],'#1b1b1b',5);
+  c.font='34px Anton';c.textAlign='center';c.fillStyle='#fff';c.strokeStyle='#000';c.lineWidth=6;c.strokeText('17',62,74);c.fillText('17',62,74);
+  c.restore();
+  c.font='70px Anton';c.textAlign='left';c.lineWidth=10;c.strokeStyle='#000';c.fillStyle=GOLD;
+  c.strokeText('SAMARROS',60,130);c.fillText('SAMARROS',60,130);
+  c.font='34px Anton';c.fillStyle='#e9e2d6';c.strokeText(S.chorus?'MODO ESTRIBILLO':'MODO ESTROFA',62,180);c.fillText(S.chorus?'MODO ESTRIBILLO':'MODO ESTROFA',62,180);
+}
+
+function draw(t){
+  const br=Math.sin(t*2.2);
+  bg();legs(t);torso(br);tattooArm(t);cupArm(t,1+Math.sin(t*1.3));head(t,br);hudSlot();
+  if(S.chorus){const k=Math.min(1,(tt-chorusT)/0.35);c.fillStyle=`rgba(120,0,0,${.18*k})`;c.fillRect(0,0,1080,1920)}
+}
+function loop(now){const dt=(now-last)/1000;last=now;if(!S.paused)tt+=dt;draw(tt);requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+const set=(id,v)=>document.getElementById(id).setAttribute('aria-pressed',v);
+document.getElementById('bV').onclick=()=>{S.chorus=false;set('bV',true);set('bC',false)};
+document.getElementById('bC').onclick=()=>{if(!S.chorus)chorusT=tt;S.chorus=true;set('bV',false);set('bC',true)};
+document.getElementById('bM').onclick=()=>{S.mask=!S.mask;set('bM',S.mask)};
+document.getElementById('bD').onclick=()=>{S.cup=!S.cup;set('bD',S.cup)};
+document.getElementById('bP').onclick=()=>{S.paused=!S.paused;set('bP',S.paused)};
+window.__set=(o)=>{Object.assign(S,o);if(o.chorus)chorusT=tt-1};
+}
+</script>
+</body>
+</html>
